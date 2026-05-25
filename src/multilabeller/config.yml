@@ -30,8 +30,8 @@ left_mouse_click:
   linux: "<Double-Button-1>"
 
 SAM:
-  device: "cpu" # "cpu" or "cuda"
-  model: "vit_b" # vit_l; vit_b or vit_h
+  device: "cuda" # "cpu" or "cuda"
+  model: "sam2.1_hiera_small" # sam2.1_hiera_tiny; sam2.1_hiera_small; sam2.1_hiera_base_plus; sam2.1_hiera_large
 
 shortcuts:
   circle_mode: "b"
@@ -48,5 +48,5 @@ shortcuts:
 #TODO: It should work with any image size, but its not working. We'll check this out in the future
 #TODO: It works OK with a square dimension.
 image_viewer:
-  width: 400
-  height: 400
+  width: 1000
+  height: 1000

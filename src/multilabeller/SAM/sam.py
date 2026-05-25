@@ -1,6 +1,7 @@
 import cv2
 import numpy as np
-from segment_anything import SamAutomaticMaskGenerator, sam_model_registry
+from sam2.build_sam import build_sam2
+from sam2.automatic_mask_generator import SAM2AutomaticMaskGenerator
 
 from src.multilabeller.SAM_contour import SAM_Contour
 
@@ -13,12 +14,11 @@ class SegmentAnything:
         self.contours = []
 
     def initialize(self, config):
-        model_type = config["model"]["name"]
+        model_config = config["model"]["config"]
         sam_checkpoint = config["model"]["file"]
         device = config["device"]
-        sam = sam_model_registry[model_type](checkpoint=sam_checkpoint)
-        sam.to(device=device)
-        self.mask_generator = SamAutomaticMaskGenerator(sam)
+        sam2 = build_sam2(model_config, sam_checkpoint, device=device)
+        self.mask_generator = SAM2AutomaticMaskGenerator(sam2)
 
     def apply(self, image_input):
         masks = self.mask_generator.generate(image_input)
