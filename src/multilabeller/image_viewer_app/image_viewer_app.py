@@ -84,24 +84,30 @@ class ImageViewerApp:
                 cuda_available
             ), "PyTorch is having trouble with CUDA. Please change device to 'cpu'"
 
-        if self.config["SAM"]["model"] == "vit_b":
-            SAM_model_filename = "sam_vit_b_01ec64.pth"
-        elif self.config["SAM"]["model"] == "vit_l":
-            SAM_model_filename = "sam_vit_l_0b3195.pth"
-        elif self.config["SAM"]["model"] == "vit_h":
-            SAM_model_filename = "sam_vit_h_4b8939.pth"
+        model_name = self.config["SAM"]["model"]
+        SAM2_MODELS = {
+            "sam2.1_hiera_tiny":      ("sam2.1_hiera_tiny.pt",      "configs/sam2.1/sam2.1_hiera_t.yaml"),
+            "sam2.1_hiera_small":     ("sam2.1_hiera_small.pt",     "configs/sam2.1/sam2.1_hiera_s.yaml"),
+            "sam2.1_hiera_base_plus": ("sam2.1_hiera_base_plus.pt", "configs/sam2.1/sam2.1_hiera_b+.yaml"),
+            "sam2.1_hiera_large":     ("sam2.1_hiera_large.pt",     "configs/sam2.1/sam2.1_hiera_l.yaml"),
+        }
+        assert model_name in SAM2_MODELS, (
+            f"Unknown SAM2 model '{model_name}'. "
+            f"Choose from: {list(SAM2_MODELS.keys())}"
+        )
+        SAM_model_filename, SAM_model_config = SAM2_MODELS[model_name]
         SAM_model_file = Path("SAM", SAM_model_filename)
 
         message = (
-            f"{os.path.basename(SAM_model_file)} not found at src/multilabeller/SAM folder."
+            f"{SAM_model_filename} not found at src/multilabeller/SAM folder."
             f"\nPlease download the model file at "
-            f"https://github.com/facebookresearch/segment-anything?tab=readme-ov-file#model-checkpoints"
+            f"https://github.com/facebookresearch/sam2?tab=readme-ov-file#model-checkpoints"
         )
         assert os.path.isfile(SAM_model_file), message
 
         SAM_config = {
             "device": self.config["SAM"]["device"],
-            "model": {"name": self.config["SAM"]["model"], "file": SAM_model_file},
+            "model": {"config": SAM_model_config, "file": SAM_model_file},
         }
 
         self.SAM = SegmentAnything(SAM_config)
