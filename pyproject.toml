@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multilabeller"
+version = "0.2.0"
+description = "Contour annotation tool for images, with detector plugins"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy",
+    "opencv-python",
+    "h5py",
+    "PyYAML",
+    "PySide6>=6.5",
+]
+
+[project.optional-dependencies]
+sam = [
+    "torch",
+    "torchvision",
+    "segment_anything @ git+https://github.com/facebookresearch/segment-anything.git@dca509fe793f601edb92606367a655c15ac00fdf",
+]
+test = ["pytest"]
+
+[project.scripts]
+multilabeller = "multilabeller.gui_qt.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["multilabeller*"]
+
+[tool.setuptools.package-data]
+multilabeller = ["config.yml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
