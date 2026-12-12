@@ -2,6 +2,7 @@ h5py
 matplotlib
 numpy
 pillow
+PySide6>=6.5
 opencv-python
 PyYAML
 scipy

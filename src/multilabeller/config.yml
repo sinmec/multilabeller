@@ -32,6 +32,7 @@ left_mouse_click:
 SAM:
   device: "cpu" # "cpu" or "cuda"
   model: "vit_b" # vit_l; vit_b or vit_h
+  # checkpoint: "/path/to/sam_vit_b_01ec64.pth"  # PySide6 GUI only; default: SAM/<model file>
 
 shortcuts:
   circle_mode: "b"
@@ -42,8 +43,28 @@ shortcuts:
   save_contour: " "
   selection_mode: "v"
   delete_contour: "BackSpace"
-  apply_SAM: "s"
-  annotation_mode: "<F9>"
+  apply_SAM: "s" # PySide6 GUI: runs the detector chosen in the Detectors panel
+  annotation_mode: "<F9>" # Tk GUI only
+  # PySide6 GUI only (Qt key names):
+  simplify_contour: "x"
+  convert_to_polygon: "p"
+  next_image: "PgDown"
+  previous_image: "PgUp"
+  fit_view: "f"
+
+# ---- PySide6 GUI only -------------------------------------------------------
+gui:
+  contour_thickness: 2 # screen pixels, independent of zoom
+  max_vertex_handles: 500 # longer polygons are not editable vertex by vertex (simplify them first)
+  wheel_circle_radius: 10 # initial radius, image pixels
+
+detectors:
+  simplify_tolerance: 1.0 # px, applied to detector output (0 = keep every point)
+  # Python files (relative to this file) or module names defining Detector subclasses
+  plugins: []
+  threshold:
+    min_area: 20
+    invert: auto # auto | true | false
 
 #TODO: It should work with any image size, but its not working. We'll check this out in the future
 #TODO: It works OK with a square dimension.
